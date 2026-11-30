@@ -2,19 +2,11 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; font-src 'self'; media-src 'none'; worker-src 'none'; manifest-src 'self'; require-trusted-types-for 'script'; trusted-types 'none'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <title>Статус Alpha — VoidFast</title>
 <link rel="icon" href="assets/icon.png">
-<link rel="stylesheet" href="assets/style.css" integrity="sha384-ZT3u6Bsc2lttz7R9hRp/v62/ry1at806BWeXj5rqeDLu2MgXhAchaOToR/DKzfiD">
-
-<link rel="canonical" href="https://voidshells3234.github.io/VoidFast/alpha.html">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="VoidFast">
-<meta property="og:title" content="Статус Alpha — VoidFast">
-<meta property="og:url" content="https://voidshells3234.github.io/VoidFast/alpha.html">
-<meta property="og:image" content="https://voidshells3234.github.io/VoidFast/assets/mascot.png">
+<link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
 <div class="aurora"><span class="a1"></span><span class="a2"></span><span class="a3"></span></div>
@@ -31,7 +23,7 @@
       <a href="about.html">О браузере</a>
       <a href="install.html">Установка</a>
       <a class="active" href="alpha.html">Alpha</a>
-      <a href="terms.html">Условия</a>
+      <a href="updates.html">Обновления</a>
       <a class="nav-cta" href="install.html">Скачать</a>
     </nav>
   </div>
@@ -41,9 +33,9 @@
   <div class="wrap">
     <section class="page-head">
       <div class="reveal">
-        <span class="pill"><span class="dot"></span> Статус проекта</span>
+        <span class="pill pill-ny"><img src="assets/icons/snowflake.png" alt=""> Alpha · версия 2.0</span>
         <h1>Браузер в Alpha</h1>
-        <p>VoidFast пока в ранней версии. Основные функции работают, но проект ещё дорабатывается и может вести себя нестабильно.</p>
+        <p>VoidFast пока в ранней версии, но новогоднее обновление 2.0 уже добавило приватности, подпись сборки и новый облик. Что именно изменилось — <a href="updates.html">в списке обновлений</a>.</p>
       </div>
     </section>
 
@@ -60,10 +52,10 @@
         <h2>Что уже работает</h2>
       </div>
       <div class="cards">
-        <div class="card reveal"><div class="ico"><img src="assets/icons/check.png" alt=""></div><h3>Обычный веб</h3><p>Открытие сайтов, вкладки, закладки, поиск, скачивания и базовая навигация.</p></div>
-        <div class="card reveal"><div class="ico"><img src="assets/icons/check.png" alt=""></div><h3>Расширения</h3><p>Установка расширений из Chrome Web Store и базовая работа части их функций.</p></div>
-        <div class="card reveal"><div class="ico"><img src="assets/icons/check.png" alt=""></div><h3>Профили и темы</h3><p>Локальные профили, встроенные темы и настройки интерфейса.</p></div>
-        <div class="card reveal"><div class="ico"><img src="assets/icons/check.png" alt=""></div><h3>Установщик</h3><p>VoidSetup.exe для установки на Windows и портативный вариант.</p></div>
+        <div class="card reveal"><div class="ico"><img src="assets/icons/check.png" alt=""></div><h3>Обычный веб</h3><p>Сайты, вкладки, закладки, поиск, скачивания и привычные горячие клавиши.</p></div>
+        <div class="card reveal"><div class="ico"><img src="assets/icons/shield.png" alt=""></div><h3>Приватность</h3><p>Трекеры, utm-метки, сторонние cookie, DoH и GPC/DNT — уже работают.</p></div>
+        <div class="card reveal"><div class="ico"><img src="assets/icons/lock.png" alt=""></div><h3>Подпись сборки</h3><p>EXE и установщик подписаны; подменённый файл будет сразу заметен.</p></div>
+        <div class="card reveal"><div class="ico"><img src="assets/icons/palette.png" alt=""></div><h3>Новый облик</h3><p>Маскот в колпаке, зимняя главная, салют и 10 встроенных тем.</p></div>
       </div>
     </section>
 
@@ -94,22 +86,23 @@
         <a href="about.html">О браузере</a>
         <a href="install.html">Установка</a>
         <a href="alpha.html">Статус Alpha</a>
+        <a href="updates.html">Обновления</a>
         <a href="terms.html">Условия использования</a>
       </div>
       <div>
         <h4>Ещё</h4>
         <a href="site.html">О сайте</a>
-        <a href="https://github.com/VoidShells3234/VoidFast/releases/download/v1.0.0/VoidSetup.exe">Скачать установщик</a>
-        <a href="https://icons8.ru" target="_blank" rel="noopener">Иконки: Icons8</a>
+        <a href="[[DOWNLOAD_URL]]">Скачать установщик</a>
+        <a href="https://icons8.ru" target="_blank" rel="noopener noreferrer">Иконки: Icons8</a>
       </div>
     </div>
     <div class="copy">
-      <span>© <span id="year">2026</span> VoidFast. Alpha-версия.</span>
+      <span>© <span id="year">2026</span> VoidFast. Alpha-версия · новогоднее обновление 2.0.</span>
       <span>Локальная сборка сайта</span>
     </div>
   </div>
 </footer>
 
-<script src="assets/app.js" integrity="sha384-KDA+P2q00Tup7ItOnVq+pJaGnTKc4FrToufL78ubHbaucLGVVwBI3oAfrbWIVBmG"></script>
+<script src="assets/app.js"></script>
 </body>
 </html>

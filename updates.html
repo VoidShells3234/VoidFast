@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Обновления — VoidFast</title>
+<meta name="description" content="Что нового в VoidFast 2.0: новогодний дизайн, защита от слежки, подпись сборки и исправления.">
+<link rel="icon" href="assets/icon.png">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="aurora"><span class="a1"></span><span class="a2"></span><span class="a3"></span></div>
+<div class="grid-overlay"></div>
+<div class="snow-layer" id="snow-layer" aria-hidden="true"></div>
+<div id="pointer-glow"></div>
+<div id="pointer-dot"></div>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="assets/icon.png" alt="VoidFast">VoidFast<span class="tag">alpha</span></a>
+    <button class="burger" aria-label="Меню"><img src="assets/icons/menu.png" alt="Меню"></button>
+    <nav class="links">
+      <a href="index.html">Главная</a>
+      <a href="about.html">О браузере</a>
+      <a href="install.html">Установка</a>
+      <a href="alpha.html">Alpha</a>
+      <a class="active" href="updates.html">Обновления</a>
+      <a class="nav-cta" href="install.html">Скачать</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <section class="page-head">
+      <div class="reveal">
+        <span class="pill pill-ny"><img src="assets/icons/snowflake.png" alt=""> Новогоднее обновление · 2.0</span>
+        <h1>Обновления</h1>
+        <p>Коротко о том, что изменилось в VoidFast. Самая свежая версия — 2.0 с новым маскотом, зимней главной и большим набором улучшений приватности.</p>
+      </div>
+    </section>
+
+    <section style="padding-top:10px">
+      <div class="release-timeline">
+        <article class="release-item reveal">
+          <span class="release-dot"></span>
+          <div class="release-meta">
+            <span class="version-pill">2.0</span>
+            <span class="release-date">30 ноября 2026</span>
+            <span class="release-name">Новогоднее обновление</span>
+          </div>
+          <h2>Праздник, который не следит за вами</h2>
+          <p class="release-lead">Переписали главную страницу, обновили бренд и закрыли большую часть того, что могло выдавать вас сайтам.</p>
+
+          <div class="release-group">
+            <h3>Новый облик</h3>
+            <ul>
+              <li>Новая иконка и маскот в новогоднем колпаке — в браузере, установщике и на сайте.</li>
+              <li>Зимняя «Новая вкладка»: снег, гирлянда, орбиты, обратный отсчёт до Нового года.</li>
+              <li>Маскот и чип с обновлением кликабельны: салют, падающая звезда и несколько поздравлений.</li>
+              <li>10 встроенных тем работают с новым оформлением без фиксированных цветов.</li>
+            </ul>
+          </div>
+
+          <div class="release-group">
+            <h3>Приватность</h3>
+            <ul>
+              <li>Только HTTPS, блокировка трекеров и scripts, удаление utm_*/fbclid/gclid из ссылок.</li>
+              <li>Заголовки GPC/DNT, DNS-over-HTTPS, защита от WebRTC-утечки IP.</li>
+              <li>Сторонние cookie и Referer обрезаются; при выключенном «Запоминать куки» — InPrivate.</li>
+              <li>Секреты (пароли прокси) перенесены в локальное хранилище: AES-256-GCM + DPAPI/PBKDF2.</li>
+            </ul>
+          </div>
+
+          <div class="release-group">
+            <h3>Безопасность</h3>
+            <ul>
+              <li>Своя RSA-подпись на `VoidFast.exe` и `VoidSetup.exe`; подмену видно при запуске и перед обновлением.</li>
+              <li>Разрешения сайтов — fail-closed: неизвестные типы запрещены по умолчанию.</li>
+              <li>Защита IPC, проверка расширений CRX, подтверждение перед запуском скачанных файлов.</li>
+              <li>Мост `postMessage` и навигация ограничены списком разрешённых страниц и схем.</li>
+            </ul>
+          </div>
+
+          <div class="release-group">
+            <h3>Исправления</h3>
+            <ul>
+              <li>Главная страница больше не остаётся чёрной: исправлена проверка `data:`-навигации.</li>
+              <li>Исправлена инициализация WebView2 при выключенных куки.</li>
+              <li>В папку сборки возвращены XML-документация WebView2 и подпись EXE.</li>
+            </ul>
+          </div>
+          <a class="btn btn-ghost" href="[[DOWNLOAD_URL]]">Скачать 2.0</a>
+        </article>
+
+        <article class="release-item reveal">
+          <span class="release-dot old"></span>
+          <div class="release-meta">
+            <span class="version-pill old">1.1</span>
+            <span class="release-date">ранняя alpha</span>
+            <span class="release-name">База браузера</span>
+          </div>
+          <h2>С чего всё начиналось</h2>
+          <p class="release-lead">Обычный браузер на Chromium: вкладки, закладки, локальные профили, расширения и простой установщик для Windows.</p>
+          <div class="release-group">
+            <ul>
+              <li>Вкладки, история, адресная строка и скачивания.</li>
+              <li>Несколько локальных профилей и встроенные темы.</li>
+              <li>Установка расширений из Chrome Web Store.</li>
+              <li>Установщик VoidSetup.exe и портативный запуск.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <div class="download-box reveal">
+        <div>
+          <h3>Попробовать обновление</h3>
+          <p>Версия 2.0 уже доступна. Установщик можно скачать сразу; условия использования лежат отдельно и не требуют галочки.</p>
+        </div>
+        <div class="dl-side">
+          <p class="terms-note">Перед установкой можно открыть условия — согласие галочкой не требуется.</p>
+          <div class="dl-actions">
+            <a class="btn btn-ghost" href="terms.html">Условия</a>
+            <a class="btn btn-primary" data-download href="[[DOWNLOAD_URL]]"><img src="assets/icons/download.png" alt=""> Скачать VoidSetup.exe</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <a class="brand" href="index.html" style="margin-bottom:10px"><img src="assets/icon.png" alt=""> VoidFast</a>
+        <p style="margin:0">Браузер для Windows. Проект в раннем доступе, статус alpha.</p>
+      </div>
+      <div>
+        <h4>Страницы</h4>
+        <a href="about.html">О браузере</a>
+        <a href="install.html">Установка</a>
+        <a href="alpha.html">Статус Alpha</a>
+        <a href="updates.html">Обновления</a>
+        <a href="terms.html">Условия использования</a>
+      </div>
+      <div>
+        <h4>Ещё</h4>
+        <a href="site.html">О сайте</a>
+        <a href="[[DOWNLOAD_URL]]">Скачать установщик</a>
+        <a href="https://icons8.ru" target="_blank" rel="noopener noreferrer">Иконки: Icons8</a>
+      </div>
+    </div>
+    <div class="copy">
+      <span>© <span id="year">2026</span> VoidFast. Alpha-версия · новогоднее обновление 2.0.</span>
+      <span>Локальная сборка сайта</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>

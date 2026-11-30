@@ -2,24 +2,17 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; font-src 'self'; media-src 'none'; worker-src 'none'; manifest-src 'self'; require-trusted-types-for 'script'; trusted-types 'none'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<title>VoidFast — браузер для Windows</title>
-<meta name="description" content="VoidFast — обычный браузер для Windows на базе Chromium. Вкладки, закладки, расширения Chrome и удобный интерфейс.">
+<title>VoidFast 2.0 — новогоднее обновление</title>
+<meta name="description" content="VoidFast 2.0 — браузер для Windows на базе Chromium: новогодний дизайн, защита от слежки, подпись сборки, вкладки, закладки и расширения Chrome.">
 <link rel="icon" href="assets/icon.png">
-<link rel="stylesheet" href="assets/style.css" integrity="sha384-ZT3u6Bsc2lttz7R9hRp/v62/ry1at806BWeXj5rqeDLu2MgXhAchaOToR/DKzfiD">
-
-<link rel="canonical" href="https://voidshells3234.github.io/VoidFast/index.html">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="VoidFast">
-<meta property="og:title" content="VoidFast — браузер для Windows">
-<meta property="og:url" content="https://voidshells3234.github.io/VoidFast/index.html">
-<meta property="og:image" content="https://voidshells3234.github.io/VoidFast/assets/mascot.png">
+<link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
 <div class="aurora"><span class="a1"></span><span class="a2"></span><span class="a3"></span></div>
 <div class="grid-overlay"></div>
+<div class="snow-layer" id="snow-layer" aria-hidden="true"></div>
 <div id="pointer-glow"></div>
 <div id="pointer-dot"></div>
 
@@ -36,7 +29,7 @@
       <a href="about.html">О браузере</a>
       <a href="install.html">Установка</a>
       <a href="alpha.html">Alpha</a>
-      <a href="terms.html">Условия</a>
+      <a href="updates.html">Обновления</a>
       <a class="nav-cta" href="install.html">Скачать</a>
     </nav>
   </div>
@@ -46,26 +39,52 @@
   <div class="wrap">
     <section class="hero">
       <div class="hero-copy">
-        <span class="pill"><span class="dot"></span> Ранняя версия · alpha 1.1.0</span>
-        <h1>Обычный браузер, просто удобный</h1>
+        <span class="pill pill-ny"><img src="assets/icons/snowflake.png" alt=""> Новогоднее обновление · 2.0</span>
+        <h1>Быстрый, тихий и новогодний</h1>
         <p class="lead">
-          VoidFast — браузер для Windows на движке Chromium. Вкладки, закладки,
-          поиск, расширения из Chrome Web Store и аккуратный интерфейс — без лишнего шума.
+          VoidFast 2.0 — браузер для Windows на Chromium. Новый маскот, зимняя главная
+          страница с обратным отсчётом и салютом, меньше слежки за вами и подпись сборки,
+          чтобы было видно: файл не трогали.
         </p>
+        <div class="ny-strip">
+          <span class="ny-count" id="ny-count">До Нового года…</span>
+          <button class="wish-btn" id="wish-btn" type="button">Загадать желание</button>
+        </div>
         <div class="cta-row">
-          <a class="btn btn-primary" data-download href="https://github.com/VoidShells3234/VoidFast/releases/download/v1.0.0/VoidSetup.exe">
+          <a class="btn btn-primary" data-download href="[[DOWNLOAD_URL]]">
             <img src="assets/icons/download.png" alt=""> Скачать VoidSetup.exe
           </a>
           <a class="btn btn-ghost" href="about.html">Что внутри</a>
         </div>
         <div class="hero-note">Windows 10 / 11 · 64-бит · бесплатно · alpha-версия<br>
-          Нажимая «Скачать», вы принимаете <a href="terms.html">условия использования</a>.</div>
+          Перед установкой можно <a href="terms.html">посмотреть условия использования</a>.</div>
       </div>
       <div class="hero-art">
         <div class="halo"></div>
         <div class="orbit o1"><span class="sat"></span></div>
         <div class="orbit o2"><span class="sat"></span></div>
-        <img class="mascot" src="assets/mascot.png" alt="Маскот VoidFast" data-tilt>
+        <img class="mascot" src="assets/mascot.png" alt="Маскот VoidFast в новогоднем колпаке" title="Нажми на маскота" data-tilt>
+        <span class="art-note">Нажми на маскота — будет салют</span>
+      </div>
+    </section>
+  </div>
+
+  <div class="wrap">
+    <section class="release-section">
+      <div class="release reveal">
+        <div class="release-copy">
+          <div class="kicker">Новогоднее обновление · 2.0</div>
+          <h2>Праздник без слежки</h2>
+          <p>Обновили маскота и иконку, украсили главную страницу и добавили несколько причин
+             запустить VoidFast прямо сейчас.</p>
+          <a class="btn btn-ghost" href="#download">Скачать обновление</a>
+        </div>
+        <ul class="release-list">
+          <li><b>Новый маскот и иконка</b> — тот самый хранитель галактики в новогоднем колпаке.</li>
+          <li><b>Зимняя главная</b> — снег, гирлянда, обратный отсчёт и салют по клику.</li>
+          <li><b>Меньше слежки</b> — трекеры, сторонние cookie, WebRTC-утечки и следящие параметры.</li>
+          <li><b>Подпись сборки</b> — проверьте установщик перед запуском; подмену видно сразу.</li>
+        </ul>
       </div>
     </section>
   </div>
@@ -91,22 +110,22 @@
         <div class="card reveal">
           <div class="ico"><img src="assets/icons/palette.png" alt=""></div>
           <h3>Темы и интерфейс</h3>
-          <p>Стеклянный интерфейс, встроенные темы и аккуратный внешний вид без перегруза.</p>
+          <p>Стеклянный интерфейс, 10 встроенных тем и новогодняя главная — все темы работают как надо.</p>
         </div>
         <div class="card reveal">
-          <div class="ico"><img src="assets/icons/cpu.png" alt=""></div>
-          <h3>Лёгкая работа</h3>
-          <p>Неактивные вкладки могут засыпать, чтобы браузер меньше нагружал систему.</p>
+          <div class="ico"><img src="assets/icons/shield.png" alt=""></div>
+          <h3>Меньше слежки</h3>
+          <p>Трекеры, сторонние cookie, utm-метки и утечка IP через WebRTC — всё это можно выключить.</p>
+        </div>
+        <div class="card reveal">
+          <div class="ico"><img src="assets/icons/lock.png" alt=""></div>
+          <h3>Подпись сборки</h3>
+          <p>Своя RSA-подпись на EXE и установщике: если файл изменили, браузер и утилита покажут это.</p>
         </div>
         <div class="card reveal">
           <div class="ico"><img src="assets/icons/user.png" alt=""></div>
           <h3>Локальные профили</h3>
           <p>Несколько профилей на одном компьютере — без облака и обязательной регистрации.</p>
-        </div>
-        <div class="card reveal">
-          <div class="ico"><img src="assets/icons/windows.png" alt=""></div>
-          <h3>Для Windows</h3>
-          <p>Простой установщик, портативный вариант и обычное удаление через настройки Windows.</p>
         </div>
       </div>
     </section>
@@ -120,28 +139,27 @@
         <p>VoidFast сейчас в стадии alpha: базовые вещи работают, но проект ещё развивается.</p>
       </div>
       <div class="stats">
-        <div class="stat reveal"><b data-count="7">0</b><span>встроенных тем</span></div>
+        <div class="stat reveal"><b data-count="10">0</b><span>встроенных тем</span></div>
         <div class="stat reveal"><b data-count="20">0</b><span>расширений в галерее</span></div>
-        <div class="stat reveal"><b data-count="1">0</b><span>установщик для Windows</span></div>
+        <div class="stat reveal"><b data-count="2">0</b><span>актуальная версия</span></div>
         <div class="stat reveal"><b>Alpha</b><span>статус проекта</span></div>
       </div>
     </section>
   </div>
 
   <div class="wrap">
-    <section>
+    <section id="download">
       <div class="download-box reveal">
         <div>
-          <h3>Попробовать VoidFast</h3>
-          <p>Скачайте установщик, выберите папку и запустите браузер. Перед установкой загляните в <a href="terms.html">условия использования</a>.</p>
+          <h3>Попробовать новогоднее обновление</h3>
+          <p>Версия 2.0: новый маскот, зимняя главная и подпись сборки. Скачайте установщик, выберите папку и запустите браузер.</p>
         </div>
         <div class="dl-side">
-          <label class="agree" for="agree-terms">
-            <input type="checkbox" id="agree-terms">
-            <span>Я прочитал(а) <a href="terms.html">условия использования</a> и понимаю, что это alpha-версия.</span>
-          </label>
-          <a class="btn btn-primary is-locked" data-download href="https://github.com/VoidShells3234/VoidFast/releases/download/v1.0.0/VoidSetup.exe" aria-disabled="true"><img src="assets/icons/download.png" alt=""> Скачать установщик</a>
-          <p class="agree-hint" id="agree-hint">Поставьте галочку — и кнопка станет активной.</p>
+          <p class="terms-note">Перед установкой можно открыть условия — согласие галочкой не требуется.</p>
+          <div class="dl-actions">
+            <a class="btn btn-ghost" href="terms.html">Условия</a>
+            <a class="btn btn-primary" data-download href="[[DOWNLOAD_URL]]"><img src="assets/icons/download.png" alt=""> Скачать установщик</a>
+          </div>
         </div>
       </div>
     </section>
@@ -162,22 +180,23 @@
         <a href="about.html">О браузере</a>
         <a href="install.html">Установка</a>
         <a href="alpha.html">Статус Alpha</a>
+        <a href="updates.html">Обновления</a>
         <a href="terms.html">Условия использования</a>
       </div>
       <div>
         <h4>Ещё</h4>
         <a href="site.html">О сайте</a>
-        <a href="https://github.com/VoidShells3234/VoidFast/releases/download/v1.0.0/VoidSetup.exe">Скачать установщик</a>
-        <a href="https://icons8.ru" target="_blank" rel="noopener">Иконки: Icons8</a>
+        <a href="[[DOWNLOAD_URL]]">Скачать установщик</a>
+        <a href="https://icons8.ru" target="_blank" rel="noopener noreferrer">Иконки: Icons8</a>
       </div>
     </div>
     <div class="copy">
-      <span>© <span id="year">2026</span> VoidFast. Alpha-версия.</span>
+      <span>© <span id="year">2026</span> VoidFast. Alpha-версия · новогоднее обновление 2.0.</span>
       <span>Локальная сборка сайта</span>
     </div>
   </div>
 </footer>
 
-<script src="assets/app.js" integrity="sha384-KDA+P2q00Tup7ItOnVq+pJaGnTKc4FrToufL78ubHbaucLGVVwBI3oAfrbWIVBmG"></script>
+<script src="assets/app.js"></script>
 </body>
 </html>
