@@ -2,11 +2,19 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; font-src 'self'; media-src 'none'; worker-src 'none'; manifest-src 'self'; require-trusted-types-for 'script'; trusted-types 'none'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <title>Установка — VoidFast</title>
 <link rel="icon" href="assets/icon.png">
-<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/style.css" integrity="sha384-8r3Mky1e5nhemb5XpHZj06vp2XCkNZvsFgsfeo/P+KGbFy/XiWlw9NQNGRuVSpvd">
+
+<link rel="canonical" href="https://voidshells3234.github.io/VoidFast/install.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VoidFast">
+<meta property="og:title" content="Установка — VoidFast">
+<meta property="og:url" content="https://voidshells3234.github.io/VoidFast/install.html">
+<meta property="og:image" content="https://voidshells3234.github.io/VoidFast/assets/mascot.png">
 </head>
 <body>
 <div class="aurora"><span class="a1"></span><span class="a2"></span><span class="a3"></span></div>
@@ -44,19 +52,19 @@
         <div class="download-box">
           <div>
             <h3>VoidFast 2.0 — новогоднее обновление</h3>
-            <p id="dl-status">Файл VoidSetup.exe · Windows 10/11 x64</p>
+            <p id="dl-status">Файл VoidSetup.exe · Windows 10/11 x64 · 71,4 МБ</p>
           </div>
           <div class="dl-side">
             <p class="terms-note">Перед установкой можно открыть условия — согласие галочкой не требуется.</p>
             <div class="dl-actions">
               <a class="btn btn-ghost" href="terms.html">Условия</a>
-              <a class="btn btn-primary" data-download href="[[DOWNLOAD_URL]]"><img src="assets/icons/download.png" alt=""> Скачать VoidSetup.exe</a>
+              <a class="btn btn-primary" data-download href="/VoidFast/download/VoidSetup.exe"><img src="assets/icons/download.png" alt=""> Скачать VoidSetup.exe</a>
             </div>
           </div>
         </div>
         <div class="hash-box" style="margin-top:14px;padding:14px 16px;border:1px solid rgba(255,255,255,.12);border-radius:14px;background:rgba(255,255,255,.03)">
           <p style="margin:0 0 6px;font-size:13px;opacity:.85">Проверка подлинности (SHA-256)</p>
-          <code style="display:block;word-break:break-all;font-size:12px;line-height:1.5">[[SHA256]]</code>
+          <code style="display:block;word-break:break-all;font-size:12px;line-height:1.5">D13930671980170242424ED20EB829BADFE8F1A78B8BFC7B811D62BEE0C4AE0A</code>
           <p style="margin:8px 0 0;font-size:12px;opacity:.75">
             Файлы проверки: <a href="download/VoidSetup.exe.sha256">.sha256</a> ·
             <a href="download/VoidSetup.exe.sig">.sig</a> ·
@@ -120,7 +128,7 @@
       <div>
         <h4>Ещё</h4>
         <a href="site.html">О сайте</a>
-        <a href="[[DOWNLOAD_URL]]">Скачать установщик</a>
+        <a href="/VoidFast/download/VoidSetup.exe">Скачать установщик</a>
         <a href="https://icons8.ru" target="_blank" rel="noopener noreferrer">Иконки: Icons8</a>
       </div>
     </div>
@@ -131,6 +139,6 @@
   </div>
 </footer>
 
-<script src="assets/app.js"></script>
+<script src="assets/app.js" integrity="sha384-dhFqE+0MgEkO5kJC109kw+vrUl0qs+/SGWUZXm3c8qr4aTJQLJ5FUZ+wNGv+ttPL"></script>
 </body>
 </html>
