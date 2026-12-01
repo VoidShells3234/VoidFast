@@ -1,5 +1,2 @@
 User-agent: *
 Allow: /
-Disallow: /download/
-
-Sitemap: https://voidshells3234.github.io/VoidFast/sitemap.xml
