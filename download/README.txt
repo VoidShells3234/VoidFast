@@ -1,6 +1,6 @@
 Установщик VoidFast в этой папке.
 
-GitHub Pages не отдаёт большие файлы, поэтому VoidSetup.exe (71,3 МБ)
+GitHub Pages не отдаёт большие файлы, поэтому VoidSetup.exe (71,1 МБ)
 разложен на части по 4 800 000 байт:
 
   VoidSetup.part00 ... VoidSetup.part15
