@@ -1,0 +1,88 @@
+{
+  "name": "VoidSetup.exe",
+  "size": 74726468,
+  "sha256": "56CE8AC7AEB48820298F063549806B080FA32506DDE067FC58F513E1B1A8873E",
+  "partSize": 4800000,
+  "parts": [
+    {
+      "name": "VoidSetup.part00",
+      "size": 4800000,
+      "sha256": "7C7D385ACA8EEEAFAF4A6C476DD9D03ED7FC1C63A30CFD6DAE772C791465C049"
+    },
+    {
+      "name": "VoidSetup.part01",
+      "size": 4800000,
+      "sha256": "52C2867346502AFE7420E8527452B5142DC4559CEC806FC5FF6E4EBC9C9D295F"
+    },
+    {
+      "name": "VoidSetup.part02",
+      "size": 4800000,
+      "sha256": "5E8E7FEA03CBCA5F4E0E41D1F109881A53EA759AE14032C7E1146BAB7F92A5E0"
+    },
+    {
+      "name": "VoidSetup.part03",
+      "size": 4800000,
+      "sha256": "9F13D278F1233CC195ED2C3EE30160D0A12419B1A9BF10282D49EEDBB3EA1B90"
+    },
+    {
+      "name": "VoidSetup.part04",
+      "size": 4800000,
+      "sha256": "EE33CDFFA7343983D43C1E265FDEAFDBC4B9E7A3418F339604D04C3EAC14172B"
+    },
+    {
+      "name": "VoidSetup.part05",
+      "size": 4800000,
+      "sha256": "BCF38B0D47DEE9626A7AACEF242A749B2CE46A018C47C16DC3326965BEBC0D79"
+    },
+    {
+      "name": "VoidSetup.part06",
+      "size": 4800000,
+      "sha256": "C5EA44AD0B4A53FE21B780F26163D9A96884FE5E58CC0F94927B80F3FBF519D1"
+    },
+    {
+      "name": "VoidSetup.part07",
+      "size": 4800000,
+      "sha256": "6FDD545397869B987E712BD7E8A0832B338241D461CE0872C2A200C869785667"
+    },
+    {
+      "name": "VoidSetup.part08",
+      "size": 4800000,
+      "sha256": "04D021D363D0B3E4289F138FD794F5849C2FBD3DA5784E04A52D42DB0A817CD9"
+    },
+    {
+      "name": "VoidSetup.part09",
+      "size": 4800000,
+      "sha256": "6A4348EBD6A6B9AF14EBC80280F4A556748AEFFB10F8EED1BA8C6814D05DEE1D"
+    },
+    {
+      "name": "VoidSetup.part10",
+      "size": 4800000,
+      "sha256": "65F4B2DBFD785566956B07B151C9000BC2DA074E63B27F3BE357BE4ED1EB299F"
+    },
+    {
+      "name": "VoidSetup.part11",
+      "size": 4800000,
+      "sha256": "ECCBEB040F204CF436B4EBDC7AE61ECBD886EEDBB3AC03ED0DC5053A3F59F20D"
+    },
+    {
+      "name": "VoidSetup.part12",
+      "size": 4800000,
+      "sha256": "EF6F0C9CD46CB41818F1606FEFD5B9361F148D548DAB8FB65CEBF037081971E4"
+    },
+    {
+      "name": "VoidSetup.part13",
+      "size": 4800000,
+      "sha256": "FBF58C683CCF701A524EE9B8BAFB50528B3880E6B8F6C601AE44C07BE31E278F"
+    },
+    {
+      "name": "VoidSetup.part14",
+      "size": 4800000,
+      "sha256": "5A434BEEA6B2529DF45FA7E5CC226C3830F3EABC778875397CCAA89FA1A6E95D"
+    },
+    {
+      "name": "VoidSetup.part15",
+      "size": 2726468,
+      "sha256": "C0B7D0E216E4EEEBF8CB43366F154C0A6BCD994D0DE56EAE998AE29BE9471B04"
+    }
+  ]
+}
