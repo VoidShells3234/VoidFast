@@ -206,7 +206,7 @@
       success: function (total, hash) {
         card.classList.add("ok");
         title.textContent = "Готово";
-        sub.textContent = "Файл VoidSetup.exe сохранён. Проверьте его перед запуском.";
+        sub.textContent = "Файл VoidSetup.exe сохранён. Если браузер заблокировал сохранение, повторите в Chrome или Edge.";
         fill.style.width = "100%";
         pct.textContent = "100%";
         size.textContent = humanBytes(total);
