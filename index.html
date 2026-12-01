@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; font-src 'self'; media-src 'none'; worker-src 'none'; manifest-src 'self'; require-trusted-types-for 'script'; trusted-types 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; frame-src 'none'; form-action 'none'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; font-src 'self'; media-src 'none'; worker-src 'none'; manifest-src 'self'; require-trusted-types-for 'script'; trusted-types 'none'; upgrade-insecure-requests">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <title>VoidFast 2.0 — новогоднее обновление</title>
@@ -59,7 +59,7 @@
           <button class="wish-btn" id="wish-btn" type="button">Загадать желание</button>
         </div>
         <div class="cta-row">
-          <a class="btn btn-primary" data-download href="/VoidFast/download/VoidSetup.exe">
+          <a class="btn btn-primary" data-download href="download/VoidSetup.exe">
             <img src="assets/icons/download.png" alt=""> Скачать VoidSetup.exe
           </a>
           <a class="btn btn-ghost" href="about.html">Что внутри</a>
@@ -166,7 +166,7 @@
           <p class="terms-note">Перед установкой можно открыть условия — согласие галочкой не требуется.</p>
           <div class="dl-actions">
             <a class="btn btn-ghost" href="terms.html">Условия</a>
-            <a class="btn btn-primary" data-download href="/VoidFast/download/VoidSetup.exe"><img src="assets/icons/download.png" alt=""> Скачать установщик</a>
+            <a class="btn btn-primary" data-download href="download/VoidSetup.exe"><img src="assets/icons/download.png" alt=""> Скачать установщик</a>
           </div>
         </div>
       </div>
@@ -194,7 +194,7 @@
       <div>
         <h4>Ещё</h4>
         <a href="site.html">О сайте</a>
-        <a href="/VoidFast/download/VoidSetup.exe">Скачать установщик</a>
+        <a data-download href="download/VoidSetup.exe">Скачать установщик</a>
         <a href="https://icons8.ru" target="_blank" rel="noopener noreferrer">Иконки: Icons8</a>
       </div>
     </div>
