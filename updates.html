@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <title>Обновления — VoidFast</title>
-<meta name="description" content="Что нового в VoidFast 2.0: новогодний дизайн, защита от слежки, подпись сборки и исправления.">
+<meta name="description" content="Что нового в VoidFast 2.0: новогодний дизайн, защита от слежки и исправления.">
 <link rel="icon" href="assets/icon.png">
 <link rel="stylesheet" href="assets/style.css">
 
@@ -84,9 +84,9 @@
           <div class="release-group">
             <h3>Безопасность</h3>
             <ul>
-              <li>Своя RSA-подпись на `VoidFast.exe` и `VoidSetup.exe`; подмену видно при запуске и перед обновлением.</li>
+              <li>Установщик проверяет контрольную сумму SHA-256, чтобы файл скачался целиком.</li>
               <li>Разрешения сайтов — fail-closed: неизвестные типы запрещены по умолчанию.</li>
-              <li>Защита IPC, проверка расширений CRX, подтверждение перед запуском скачанных файлов.</li>
+              <li>Защита IPC, подтверждение перед запуском скачанных файлов.</li>
               <li>Мост `postMessage` и навигация ограничены списком разрешённых страниц и схем.</li>
             </ul>
           </div>
@@ -96,7 +96,7 @@
             <ul>
               <li>Главная страница больше не остаётся чёрной: исправлена проверка `data:`-навигации.</li>
               <li>Исправлена инициализация WebView2 при выключенных куки.</li>
-              <li>В папку сборки возвращены XML-документация WebView2 и подпись EXE.</li>
+              <li>В папку сборки возвращены XML-документация WebView2.</li>
             </ul>
           </div>
           <a class="btn btn-ghost" href="download/VoidSetup.exe">Скачать 2.0</a>
