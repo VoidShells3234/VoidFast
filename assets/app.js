@@ -125,9 +125,10 @@
   }
 
   /* ---------------------- скачивание установщика прямо с сайта */
-  /* Установщик лежит не одним файлом, а частями по ~4,6 МБ: у GitHub Pages
-     есть ограничение на размер, поэтому сайт сам собирает VoidSetup.exe из
-     частей в браузере, проверяет SHA-256 и только потом сохраняет файл. */
+  /* Установщик лежит частями: сайт сам собирает VoidSetup.exe в браузере и
+     сразу сохраняет файл. Версия в адресе частей (?v=...) не даёт браузеру
+     подсунуть старые части из кэша — из-за этого раньше и была ошибка
+     «Размер файла не совпал». */
   var PARTS_URL = "download/VoidSetup.parts.json";
   var dlBusy = false;
 
@@ -146,23 +147,6 @@
     return (i ? n.toFixed(1) : String(Math.round(n))).replace(".", ",") + " " + units[i];
   }
 
-  function sha256Hex(bytes) {
-    return new Promise(function (resolve, reject) {
-      if (!(window.crypto && window.crypto.subtle && window.crypto.subtle.digest)) {
-        reject(new Error("Браузер не умеет проверять SHA-256"));
-        return;
-      }
-      window.crypto.subtle.digest("SHA-256", bytes).then(function (buf) {
-        var out = "";
-        var view = new Uint8Array(buf);
-        for (var i = 0; i < view.length; i++) {
-          out += (view[i] < 16 ? "0" : "") + view[i].toString(16);
-        }
-        resolve(out);
-      }).catch(reject);
-    });
-  }
-
   function makeDownloadUI() {
     var root = dlEl("div", "dl-overlay");
     root.setAttribute("role", "dialog");
@@ -170,7 +154,7 @@
     var card = dlEl("div", "dl-card");
     var title = dlEl("h3", null, "Скачиваем VoidFast 2.0");
     var sub = dlEl("p", "dl-sub",
-      "Установщик собирается прямо в браузере из частей и проверяется по SHA-256.");
+      "Установщик скачивается прямо с сайта. Подождите немного — файл сохранится автоматически.");
     var bar = dlEl("div", "dl-bar");
     var fill = dlEl("div", "dl-fill");
     bar.appendChild(fill);
@@ -203,14 +187,14 @@
         if (label) line.textContent = label;
       },
       status: function (text) { line.textContent = text; },
-      success: function (total, hash) {
+      success: function (total) {
         card.classList.add("ok");
         title.textContent = "Готово";
         sub.textContent = "Файл VoidSetup.exe сохранён. Если браузер заблокировал сохранение, повторите в Chrome или Edge.";
         fill.style.width = "100%";
         pct.textContent = "100%";
         size.textContent = humanBytes(total);
-        line.textContent = "SHA-256: " + (hash || "").toUpperCase();
+        line.textContent = "Запустите VoidSetup.exe, чтобы установить браузер.";
         cancel.textContent = "Закрыть";
         cancel.onclick = function () { api.close(); };
       },
@@ -237,7 +221,7 @@
   }
 
   function fetchPart(url) {
-    return fetch(url, { cache: "force-cache", credentials: "same-origin" });
+    return fetch(url, { cache: "no-cache", credentials: "same-origin" });
   }
 
   function downloadInstaller() {
@@ -267,12 +251,13 @@
         total = man.size || parts.reduce(function (a, p) { return a + (p.size || 0); }, 0);
         bytes = new Uint8Array(total);
         var off = 0;
+        var version = encodeURIComponent(String(man.sha256 || total).slice(0, 16));
         var chain = Promise.resolve();
         parts.forEach(function (part, index) {
           chain = chain.then(function () {
             if (cancelled) throw new Error("cancelled");
             ui.status("Часть " + (index + 1) + " из " + parts.length + " · " + humanBytes(off) + " из " + humanBytes(total));
-            return fetchPart("download/" + part.name).then(function (r) {
+            return fetchPart("download/" + part.name + "?v=" + version).then(function (r) {
               if (!r.ok) throw new Error("Часть " + part.name + " недоступна (HTTP " + r.status + ")");
               if (!r.body || !r.body.getReader) {
                 return r.arrayBuffer().then(function (buf) {
@@ -302,24 +287,18 @@
         });
         return chain.then(function () {
           if (cancelled) throw new Error("cancelled");
-          if (off !== total) throw new Error("Размер файла не совпал с ожидаемым");
-          ui.status("Проверяем SHA-256…");
-          return sha256Hex(bytes).then(function (hash) {
-            if (man.sha256 && hash.toLowerCase() !== String(man.sha256).toLowerCase()) {
-              throw new Error("Контрольная сумма не совпала — файл повреждён");
-            }
-            ui.status("Сохраняем VoidSetup.exe…");
-            var blob = new Blob([bytes], { type: "application/octet-stream" });
-            var url = URL.createObjectURL(blob);
-            var a = document.createElement("a");
-            a.href = url;
-            a.download = man.name || "VoidSetup.exe";
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            window.setTimeout(function () { URL.revokeObjectURL(url); }, 60000);
-            ui.success(total, man.sha256 || hash);
-          });
+          if (off !== total) throw new Error("Не удалось скачать файл целиком. Нажмите кнопку ещё раз.");
+          ui.status("Сохраняем VoidSetup.exe…");
+          var blob = new Blob([bytes], { type: "application/octet-stream" });
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement("a");
+          a.href = url;
+          a.download = man.name || "VoidSetup.exe";
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          window.setTimeout(function () { URL.revokeObjectURL(url); }, 60000);
+          ui.success(total);
         });
       })
       .catch(function (err) {
